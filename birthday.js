@@ -1339,14 +1339,14 @@ function buildScene(){
       sc;
   }
 
-  const COUNT =
-    Math.round(
-      clamp(
-        rx * ry / 56,
-        250,
-        440
-      )
-    );
+const mobile = window.innerWidth <= 600;
+const COUNT = Math.round(
+  clamp(
+    rx * ry / (mobile ? 78 : 64),
+    mobile ? 180 : 230,
+    mobile ? 280 : 360
+  )
+);
 
   const baseBox =
     clamp(
