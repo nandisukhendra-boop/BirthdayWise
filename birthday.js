@@ -19,16 +19,7 @@
    plays once, then holds — living, never looping.
    ============================================================ */
 
-/*
- * GitHub Pages / direct-browser fix:
- * The original used:
- *
- *   import gsap from 'gsap';
- *
- * That requires Vite/npm module resolution. GitHub Pages serves
- * this file directly, so use the browser-resolvable ESM build.
- */
-import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm';
+import gsap from 'gsap';
 
 /* the pen-stroke plugin: a `drawn` 0..1 property for the underline */
 gsap.registerPlugin({
@@ -46,39 +37,94 @@ gsap.registerPlugin({
   },
 });
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) =>
+  document.getElementById(id);
 
 const canvas = $('tree');
-const ctx    = canvas.getContext('2d');
+const ctx =
+  canvas.getContext('2d');
+
 const wishEl = $('wish');
 
-const hero        = $('hero');
-const eyebrow     = $('eyebrow');
-const hint        = $('hint');
-const motes       = $('motes');
-const target      = $('target');
-const targetHeart = $('targetHeart');
-const heartGlow   = target.querySelector('.heart__glow');
-const aim         = $('aim');
+const hero =
+  $('hero');
 
-const archery = $('archery');
-const bow     = $('bow');
-const arrow   = $('arrow');
-const strL    = $('strL');
-const strR    = $('strR');
-const serving = $('serving');
+const eyebrow =
+  $('eyebrow');
 
-const flood    = $('flood');
-const field    = $('field');
-const camera   = $('camera');
-const fgrid    = $('fgrid');
-const kEyebrow = $('kEyebrow');
-const kSub     = $('kSub');
-const barTop   = $('barTop');
-const barBot   = $('barBot');
-const uline    = $('uline').querySelector('.uline__path');
-const bloom    = $('bloom');
-const replay   = $('replay');
+const hint =
+  $('hint');
+
+const motes =
+  $('motes');
+
+const target =
+  $('target');
+
+const targetHeart =
+  $('targetHeart');
+
+const heartGlow =
+  target.querySelector(
+    '.heart__glow'
+  );
+
+const aim =
+  $('aim');
+
+const archery =
+  $('archery');
+
+const bow =
+  $('bow');
+
+const arrow =
+  $('arrow');
+
+const strL =
+  $('strL');
+
+const strR =
+  $('strR');
+
+const serving =
+  $('serving');
+
+const flood =
+  $('flood');
+
+const field =
+  $('field');
+
+const camera =
+  $('camera');
+
+const fgrid =
+  $('fgrid');
+
+const kEyebrow =
+  $('kEyebrow');
+
+const kSub =
+  $('kSub');
+
+const barTop =
+  $('barTop');
+
+const barBot =
+  $('barBot');
+
+const uline =
+  $('uline')
+    .querySelector(
+      '.uline__path'
+    );
+
+const bloom =
+  $('bloom');
+
+const replay =
+  $('replay');
 
 const reduceMotion =
   window.matchMedia(
@@ -86,20 +132,31 @@ const reduceMotion =
   ).matches;
 
 const isRecord =
-  new URLSearchParams(location.search).has('record');
+  new URLSearchParams(
+    location.search
+  ).has('record');
 
 /* --- cue log for the recorder: the page stays muted, but it timestamps every
    beat the film crosses, and the offline sound synth fires foley at those exact
    times so the audio can never drift from the picture. --- */
-if (isRecord) window.bdayCues = [];
+
+if (isRecord)
+  window.bdayCues = [];
 
 let recT0 = 0;
 
 function cue(name){
-  if (isRecord && recT0){
+  if (
+    isRecord &&
+    recT0
+  ){
     window.bdayCues.push({
       cue: name,
-      t: (performance.now() - recT0) / 1000
+      t:
+        (
+          performance.now() -
+          recT0
+        ) / 1000
     });
   }
 }
@@ -109,63 +166,107 @@ function cue(name){
    ============================================================ */
 
 const rand =
-  (a, b) => a + Math.random() * (b - a);
+  (a, b) =>
+    a +
+    Math.random() *
+      (b - a);
 
 const pick =
-  (a) => a[(Math.random() * a.length) | 0];
+  (a) =>
+    a[
+      (
+        Math.random() *
+        a.length
+      ) | 0
+    ];
 
 const clamp =
-  (v, a, b) => (
-    v < a ? a :
-    v > b ? b :
-    v
-  );
+  (v, a, b) =>
+    v < a
+      ? a
+      : v > b
+        ? b
+        : v;
 
 const clamp01 =
-  (v) => (
-    v < 0 ? 0 :
-    v > 1 ? 1 :
-    v
-  );
+  (v) =>
+    v < 0
+      ? 0
+      : v > 1
+        ? 1
+        : v;
 
 const lerp =
-  (a, b, t) => a + (b - a) * t;
+  (a, b, t) =>
+    a +
+    (b - a) *
+      t;
 
 const easeOutCubic =
-  (t) => 1 - Math.pow(1 - t, 3);
+  (t) =>
+    1 -
+    Math.pow(
+      1 - t,
+      3
+    );
 
 const easeOutBack =
   (t) => {
-    const c1 = 1.70158;
-    const c3 = c1 + 1;
+    const c1 =
+      1.70158;
+
+    const c3 =
+      c1 + 1;
 
     return (
       1 +
-      c3 * Math.pow(t - 1, 3) +
-      c1 * Math.pow(t - 1, 2)
+      c3 *
+        Math.pow(
+          t - 1,
+          3
+        ) +
+      c1 *
+        Math.pow(
+          t - 1,
+          2
+        )
     );
   };
 
-function shade(hex, amt){
-  const n = parseInt(hex.slice(1), 16);
+function shade(
+  hex,
+  amt
+){
+  const n =
+    parseInt(
+      hex.slice(1),
+      16
+    );
 
-  const r = clamp(
-    (n >> 16) + amt,
-    0,
-    255
-  );
+  const r =
+    clamp(
+      (n >> 16) +
+        amt,
+      0,
+      255
+    );
 
-  const g = clamp(
-    ((n >> 8) & 255) + amt,
-    0,
-    255
-  );
+  const g =
+    clamp(
+      ((n >> 8) &
+        255) +
+        amt,
+      0,
+      255
+    );
 
-  const b = clamp(
-    (n & 255) + amt,
-    0,
-    255
-  );
+  const b =
+    clamp(
+      (n & 255) +
+        amt,
+      0,
+      255
+    );
 
   return `rgb(${r | 0},${g | 0},${b | 0})`;
 }
@@ -175,86 +276,146 @@ function shade(hex, amt){
    ============================================================ */
 
 const BLOSSOM = [
-  { c0: '#ffe1ec', c1: '#ff80aa' },
-  { c0: '#ffd0e0', c1: '#f4577f' },
-  { c0: '#ffc4d2', c1: '#e23b67' },
-  { c0: '#ffd9c4', c1: '#ff8a5b' },
-  { c0: '#ffeec2', c1: '#f6b13e' },
-  { c0: '#ffd2e6', c1: '#e84d9a' },
+  {
+    c0: '#ffe1ec',
+    c1: '#ff80aa'
+  },
+  {
+    c0: '#ffd0e0',
+    c1: '#f4577f'
+  },
+  {
+    c0: '#ffc4d2',
+    c1: '#e23b67'
+  },
+  {
+    c0: '#ffd9c4',
+    c1: '#ff8a5b'
+  },
+  {
+    c0: '#ffeec2',
+    c1: '#f6b13e'
+  },
+  {
+    c0: '#ffd2e6',
+    c1: '#e84d9a'
+  },
 ];
 
 /* timeline (seconds, relative to the tree's own start) — brisk */
 const T = {
   trunkStart: 0.10,
   branchSpan: 1.80,
-  bloomT0:    1.25,
-  bloomSpan:  2.00,
-  petalT0:    2.45,
-  noteStart:  0.45,
-  done:       4.60,
+  bloomT0: 1.25,
+  bloomSpan: 2.00,
+  petalT0: 2.45,
+  noteStart: 0.45,
+  done: 4.60,
 };
 
 const SS = 168;
 
-function heartShape(c, x, top, w, h){
+function heartShape(
+  c,
+  x,
+  top,
+  w,
+  h
+){
   c.beginPath();
 
   c.moveTo(
     x,
-    top + h * 0.28
+    top +
+      h * 0.28
   );
 
   c.bezierCurveTo(
     x,
     top,
-    x - w * 0.5,
+    x -
+      w * 0.5,
     top,
-    x - w * 0.5,
-    top + h * 0.28
+    x -
+      w * 0.5,
+    top +
+      h * 0.28
   );
 
   c.bezierCurveTo(
-    x - w * 0.5,
-    top + h * 0.60,
-    x - w * 0.16,
-    top + h * 0.80,
+    x -
+      w * 0.5,
+    top +
+      h * 0.60,
+    x -
+      w * 0.16,
+    top +
+      h * 0.80,
     x,
     top + h
   );
 
   c.bezierCurveTo(
-    x + w * 0.16,
-    top + h * 0.80,
-    x + w * 0.5,
-    top + h * 0.60,
-    x + w * 0.5,
-    top + h * 0.28
+    x +
+      w * 0.16,
+    top +
+      h * 0.80,
+    x +
+      w * 0.5,
+    top +
+      h * 0.60,
+    x +
+      w * 0.5,
+    top +
+      h * 0.28
   );
 
   c.bezierCurveTo(
-    x + w * 0.5,
+    x +
+      w * 0.5,
     top,
     x,
     top,
     x,
-    top + h * 0.28
+    top +
+      h * 0.28
   );
 
   c.closePath();
 }
 
-function makeBlossom({ c0, c1 }, soft){
+function makeBlossom(
+  {
+    c0,
+    c1
+  },
+  soft
+){
   const cv =
-    document.createElement('canvas');
+    document.createElement(
+      'canvas'
+    );
 
-  cv.width = cv.height = SS;
+  cv.width =
+    cv.height =
+    SS;
 
-  const c = cv.getContext('2d');
+  const c =
+    cv.getContext(
+      '2d'
+    );
 
-  const w = SS * 0.62;
-  const h = SS * 0.58;
-  const x = SS / 2;
-  const top = SS * 0.17;
+  const w =
+    SS * 0.62;
+
+  const h =
+    SS * 0.58;
+
+  const x =
+    SS / 2;
+
+  const top =
+    SS * 0.17;
 
   c.save();
 
@@ -267,7 +428,8 @@ function makeBlossom({ c0, c1 }, soft){
   c.shadowOffsetY =
     SS * 0.05;
 
-  c.fillStyle = c1;
+  c.fillStyle =
+    c1;
 
   heartShape(
     c,
@@ -278,15 +440,19 @@ function makeBlossom({ c0, c1 }, soft){
   );
 
   c.fill();
+
   c.restore();
 
   const g =
     c.createRadialGradient(
-      x - w * 0.20,
-      top + h * 0.20,
+      x -
+        w * 0.20,
+      top +
+        h * 0.20,
       h * 0.04,
       x,
-      top + h * 0.42,
+      top +
+        h * 0.42,
       h * 0.92
     );
 
@@ -302,7 +468,10 @@ function makeBlossom({ c0, c1 }, soft){
 
   g.addColorStop(
     1,
-    shade(c1, -26)
+    shade(
+      c1,
+      -26
+    )
   );
 
   heartShape(
@@ -313,7 +482,9 @@ function makeBlossom({ c0, c1 }, soft){
     h
   );
 
-  c.fillStyle = g;
+  c.fillStyle =
+    g;
+
   c.fill();
 
   c.save();
@@ -351,7 +522,9 @@ function makeBlossom({ c0, c1 }, soft){
     'rgba(110,16,46,0.26)'
   );
 
-  c.fillStyle = g2;
+  c.fillStyle =
+    g2;
+
   c.fillRect(
     0,
     0,
@@ -359,14 +532,19 @@ function makeBlossom({ c0, c1 }, soft){
     SS
   );
 
-  c.globalAlpha = 0.55;
-  c.fillStyle = '#ffffff';
+  c.globalAlpha =
+    0.55;
+
+  c.fillStyle =
+    '#ffffff';
 
   c.beginPath();
 
   c.ellipse(
-    x - w * 0.15,
-    top + h * 0.24,
+    x -
+      w * 0.15,
+    top +
+      h * 0.24,
     w * 0.17,
     h * 0.11,
     -0.5,
@@ -375,17 +553,25 @@ function makeBlossom({ c0, c1 }, soft){
   );
 
   c.fill();
+
   c.restore();
 
-  if (!soft) return cv;
+  if (!soft)
+    return cv;
 
   const cv2 =
-    document.createElement('canvas');
+    document.createElement(
+      'canvas'
+    );
 
-  cv2.width = cv2.height = SS;
+  cv2.width =
+    cv2.height =
+    SS;
 
   const c2 =
-    cv2.getContext('2d');
+    cv2.getContext(
+      '2d'
+    );
 
   c2.filter =
     'blur(2.6px)';
@@ -396,13 +582,17 @@ function makeBlossom({ c0, c1 }, soft){
     0
   );
 
-  c2.filter = 'none';
+  c2.filter =
+    'none';
 
   c2.globalCompositeOperation =
     'source-atop';
 
-  c2.globalAlpha = 0.42;
-  c2.fillStyle = '#fff3ea';
+  c2.globalAlpha =
+    0.42;
+
+  c2.fillStyle =
+    '#fff3ea';
 
   c2.fillRect(
     0,
@@ -414,16 +604,24 @@ function makeBlossom({ c0, c1 }, soft){
   return cv2;
 }
 
-function makeBokeh(rgb){
+function makeBokeh(
+  rgb
+){
   const S = 128;
 
   const cv =
-    document.createElement('canvas');
+    document.createElement(
+      'canvas'
+    );
 
-  cv.width = cv.height = S;
+  cv.width =
+    cv.height =
+    S;
 
   const c =
-    cv.getContext('2d');
+    cv.getContext(
+      '2d'
+    );
 
   const g =
     c.createRadialGradient(
@@ -450,7 +648,8 @@ function makeBokeh(rgb){
     `rgba(${rgb},0)`
   );
 
-  c.fillStyle = g;
+  c.fillStyle =
+    g;
 
   c.fillRect(
     0,
@@ -466,14 +665,21 @@ function makeSparkle(){
   const S = 64;
 
   const cv =
-    document.createElement('canvas');
+    document.createElement(
+      'canvas'
+    );
 
-  cv.width = cv.height = S;
+  cv.width =
+    cv.height =
+    S;
 
   const c =
-    cv.getContext('2d');
+    cv.getContext(
+      '2d'
+    );
 
-  const m = S / 2;
+  const m =
+    S / 2;
 
   const g =
     c.createRadialGradient(
@@ -500,7 +706,8 @@ function makeSparkle(){
     'rgba(255,236,200,0)'
   );
 
-  c.fillStyle = g;
+  c.fillStyle =
+    g;
 
   c.beginPath();
 
@@ -522,7 +729,11 @@ function makeSparkle(){
     m
   );
 
-  for (let k = 0; k < 2; k++){
+  for (
+    let k = 0;
+    k < 2;
+    k++
+  ){
     c.beginPath();
 
     c.moveTo(
@@ -573,47 +784,52 @@ function makeSparkle(){
   return cv;
 }
 
-/*
- * GitHub Pages/mobile performance fix:
- *
- * The original code recreated every blossom, bokeh and sparkle
- * canvas whenever buildSprites() was called. We keep a flag so
- * the expensive sprite generation happens only once.
- */
 let SPR = {
   crisp: [],
   soft: []
 };
 
 let BOKEH = [];
+
 let SPARKLE = null;
-let spritesBuilt = false;
 
 function buildSprites(){
-  if (spritesBuilt) return;
-
   SPR = {
     crisp:
       BLOSSOM.map(
-        (b) => makeBlossom(b, false)
+        (b) =>
+          makeBlossom(
+            b,
+            false
+          )
       ),
 
     soft:
       BLOSSOM.map(
-        (b) => makeBlossom(b, true)
+        (b) =>
+          makeBlossom(
+            b,
+            true
+          )
       )
   };
 
   BOKEH = [
-    makeBokeh('255,224,188'),
-    makeBokeh('255,196,214'),
-    makeBokeh('255,238,210')
+    makeBokeh(
+      '255,224,188'
+    ),
+
+    makeBokeh(
+      '255,196,214'
+    ),
+
+    makeBokeh(
+      '255,238,210'
+    )
   ];
 
   SPARKLE =
     makeSparkle();
-
-  spritesBuilt = true;
 }
 
 function drawSprite(
@@ -631,9 +847,8 @@ function drawSprite(
     y
   );
 
-  if (rot){
+  if (rot)
     ctx.rotate(rot);
-  }
 
   ctx.globalAlpha =
     alpha;
@@ -654,12 +869,23 @@ let heartPoly = null;
 function buildHeartPoly(){
   const raw = [];
 
-  let minX = 1e9;
-  let maxX = -1e9;
-  let minY = 1e9;
-  let maxY = -1e9;
+  let minX =
+    1e9;
 
-  for (let i = 0; i <= 160; i++){
+  let maxX =
+    -1e9;
+
+  let minY =
+    1e9;
+
+  let maxY =
+    -1e9;
+
+  for (
+    let i = 0;
+    i <= 160;
+    i++
+  ){
     const t =
       (i / 160) *
       Math.PI *
@@ -673,39 +899,62 @@ function buildHeartPoly(){
       );
 
     const y =
-      13 * Math.cos(t) -
-      5 * Math.cos(2 * t) -
-      2 * Math.cos(3 * t) -
-      Math.cos(4 * t);
+      13 *
+        Math.cos(t) -
+      5 *
+        Math.cos(
+          2 * t
+        ) -
+      2 *
+        Math.cos(
+          3 * t
+        ) -
+      Math.cos(
+        4 * t
+      );
 
     raw.push([
       x,
       y
     ]);
 
-    if (x < minX) minX = x;
-    if (x > maxX) maxX = x;
-    if (y < minY) minY = y;
-    if (y > maxY) maxY = y;
+    if (x < minX)
+      minX = x;
+
+    if (x > maxX)
+      maxX = x;
+
+    if (y < minY)
+      minY = y;
+
+    if (y > maxY)
+      maxY = y;
   }
 
   const midX =
-    (minX + maxX) / 2;
+    (minX + maxX) /
+    2;
 
   const midY =
-    (minY + maxY) / 2;
+    (minY + maxY) /
+    2;
 
   const hw =
-    (maxX - minX) / 2;
+    (maxX - minX) /
+    2;
 
   const hh =
-    (maxY - minY) / 2;
+    (maxY - minY) /
+    2;
 
   heartPoly =
     raw.map(
       ([x, y]) => [
-        (x - midX) / hw,
-        (y - midY) / hh
+        (x - midX) /
+          hw,
+
+        (y - midY) /
+          hh
       ]
     );
 }
@@ -714,7 +963,8 @@ function pointInPoly(
   x,
   y
 ){
-  let inside = false;
+  let inside =
+    false;
 
   const p =
     heartPoly;
@@ -722,84 +972,94 @@ function pointInPoly(
   for (
     let i = 0,
         j = p.length - 1;
+
     i < p.length;
+
     j = i++
   ){
-    const xi = p[i][0];
-    const yi = p[i][1];
+    const xi =
+      p[i][0];
 
-    const xj = p[j][0];
-    const yj = p[j][1];
+    const yi =
+      p[i][1];
+
+    const xj =
+      p[j][0];
+
+    const yj =
+      p[j][1];
 
     if (
-      ((yi > y) !== (yj > y)) &&
+      (
+        (yi > y) !==
+        (yj > y)
+      ) &&
       (
         x <
         (
           (xj - xi) *
-          (y - yi)
+            (y - yi)
         ) /
-        (yj - yi) +
+          (yj - yi) +
         xi
       )
     ){
-      inside = !inside;
+      inside =
+        !inside;
     }
   }
 
   return inside;
 }
 
-let W = 0;
-let H = 0;
-let dpr = 1;
+let W = 0,
+    H = 0,
+    dpr = 1;
 
-let cx = 0;
-let cy = 0;
-let rx = 0;
-let ry = 0;
-let groundY = 0;
+let cx = 0,
+    cy = 0,
+    rx = 0,
+    ry = 0,
+    groundY = 0;
 
-let branches = [];
-let hearts = [];
-let petals = [];
-let rested = [];
+let branches = [],
+    hearts = [],
+    petals = [],
+    rested = [],
+    orbs = [],
+    floaters = [],
+    twinkles = [];
 
-let orbs = [];
-let floaters = [];
-let twinkles = [];
+let bgGrad = null,
+    glowGrad = null,
+    groundGrad = null;
 
-let bgGrad = null;
-let glowGrad = null;
-let groundGrad = null;
+const quad =
+  (b, t) => {
+    const m =
+      1 - t;
 
-const quad = (
-  b,
-  t
-) => {
-  const m = 1 - t;
+    const a =
+      m * m;
 
-  const a =
-    m * m;
+    const k =
+      2 * m * t;
 
-  const k =
-    2 * m * t;
+    const d =
+      t * t;
 
-  const d =
-    t * t;
+    return {
+      x:
+        a * b.x1 +
+        k * b.cx +
+        d * b.x2,
 
-  return {
-    x:
-      a * b.x1 +
-      k * b.cx +
-      d * b.x2,
-
-    y:
-      a * b.y1 +
-      k * b.cy +
-      d * b.y2
+      y:
+        a * b.y1 +
+        k * b.cy +
+        d * b.y2
+    };
   };
-};
 
 function barkGrad(
   x1,
@@ -823,7 +1083,7 @@ function barkGrad(
 
   g.addColorStop(
     1,
-    `hsl(346 24% ${40 + depth * 5}%)`
+    `hsl(348 26% ${14 + depth * 2}%)`
   );
 
   return g;
@@ -853,7 +1113,8 @@ function buildScene(){
 
   ry =
     Math.min(
-      H * (wide ? 0.33 : 0.33),
+      H *
+        (wide ? 0.33 : 0.33),
       W * 0.34
     );
 
@@ -936,31 +1197,78 @@ function buildScene(){
     'rgba(255,205,165,0)'
   );
 
-  for (let i = 0; i < 11; i++){
+  for (
+    let i = 0;
+    i < 11;
+    i++
+  ){
     orbs.push({
-      x: rand(0, W),
-      y: rand(0, H),
-      r: rand(
-        W * 0.05,
-        W * 0.17
-      ),
-      vy: rand(-6, -16),
-      drift: rand(-0.3, 0.3),
-      phase: rand(0, 6.28),
-      alpha: rand(0.05, 0.13),
-      sprite: pick(BOKEH)
+      x:
+        rand(
+          0,
+          W
+        ),
+
+      y:
+        rand(
+          0,
+          H
+        ),
+
+      r:
+        rand(
+          W * 0.05,
+          W * 0.17
+        ),
+
+      vy:
+        rand(
+          -6,
+          -16
+        ),
+
+      drift:
+        rand(
+          -0.3,
+          0.3
+        ),
+
+      phase:
+        rand(
+          0,
+          6.28
+        ),
+
+      alpha:
+        rand(
+          0.05,
+          0.13
+        ),
+
+      sprite:
+        pick(BOKEH)
     });
   }
 
   const FN =
-    wide ? 18 : 15;
+    wide
+      ? 18
+      : 15;
 
-  for (let i = 0; i < FN; i++){
+  for (
+    let i = 0;
+    i < FN;
+    i++
+  ){
     const depth =
       Math.random();
 
     floaters.push({
-      x: rand(0, W),
+      x:
+        rand(
+          0,
+          W
+        ),
 
       y:
         rand(
@@ -971,14 +1279,23 @@ function buildScene(){
       depth,
 
       idx:
-        (Math.random() *
-          BLOSSOM.length) |
-        0,
+        (
+          Math.random() *
+          BLOSSOM.length
+        ) | 0,
 
       box:
         lerp(
-          Math.min(W, H) * 0.025,
-          Math.min(W, H) * 0.075,
+          Math.min(
+            W,
+            H
+          ) * 0.025,
+
+          Math.min(
+            W,
+            H
+          ) * 0.075,
+
           depth
         ),
 
@@ -990,16 +1307,28 @@ function buildScene(){
         ),
 
       sway:
-        rand(8, 22),
+        rand(
+          8,
+          22
+        ),
 
       phase:
-        rand(0, 6.28),
+        rand(
+          0,
+          6.28
+        ),
 
       rot:
-        rand(-0.4, 0.4),
+        rand(
+          -0.4,
+          0.4
+        ),
 
       vrot:
-        rand(-0.5, 0.5),
+        rand(
+          -0.5,
+          0.5
+        ),
 
       baseA:
         lerp(
@@ -1009,15 +1338,19 @@ function buildScene(){
         ),
 
       soft:
-        depth < 0.45
+        depth < 0.45,
     });
   }
 
-  const baseX = cx;
-  const baseY = H * 1.0;
+  const baseX =
+    cx;
+
+  const baseY =
+    H * 1.0;
 
   const trunkTopY =
-    cy + ry * 0.62;
+    cy +
+    ry * 0.62;
 
   const trunkW =
     Math.max(
@@ -1054,16 +1387,22 @@ function buildScene(){
     let ex =
       x +
       Math.cos(ang) *
-      len;
+        len;
 
     let ey =
       y +
       Math.sin(ang) *
-      len;
+        len;
 
-    let clipped = false;
+    let clipped =
+      false;
 
-    if (!insidePx(ex, ey)){
+    if (
+      !insidePx(
+        ex,
+        ey
+      )
+    ){
       let lo = 0;
       let hi = 1;
 
@@ -1073,19 +1412,24 @@ function buildScene(){
         k++
       ){
         const mid =
-          (lo + hi) / 2;
+          (lo + hi) /
+          2;
 
         if (
           insidePx(
             x +
-              Math.cos(ang) *
-              len *
-              mid,
+              Math.cos(
+                ang
+              ) *
+                len *
+                mid,
 
             y +
-              Math.sin(ang) *
-              len *
-              mid
+              Math.sin(
+                ang
+              ) *
+                len *
+                mid
           )
         ){
           lo = mid;
@@ -1097,29 +1441,36 @@ function buildScene(){
       ex =
         x +
         Math.cos(ang) *
-        len *
-        lo;
+          len *
+          lo;
 
       ey =
         y +
         Math.sin(ang) *
-        len *
-        lo;
+          len *
+          lo;
 
-      clipped = true;
+      clipped =
+        true;
     }
 
     const mx =
-      (x + ex) / 2;
+      (x + ex) /
+      2;
 
     const my =
-      (y + ey) / 2;
+      (y + ey) /
+      2;
 
     const perp =
-      ang + Math.PI / 2;
+      ang +
+      Math.PI / 2;
 
     const bend =
-      rand(-1, 1) *
+      rand(
+        -1,
+        1
+      ) *
       len *
       0.12;
 
@@ -1127,23 +1478,34 @@ function buildScene(){
       w0 * 0.66;
 
     branches.push({
-      x1: x,
-      y1: y,
+      x1:
+        x,
+
+      y1:
+        y,
 
       cx:
         mx +
-        Math.cos(perp) *
-        bend,
+        Math.cos(
+          perp
+        ) *
+          bend,
 
       cy:
         my +
-        Math.sin(perp) *
-        bend,
+        Math.sin(
+          perp
+        ) *
+          bend,
 
-      x2: ex,
-      y2: ey,
+      x2:
+        ex,
+
+      y2:
+        ey,
 
       w0,
+
       w1,
 
       t0,
@@ -1152,7 +1514,8 @@ function buildScene(){
         Math.max(
           0.14,
           0.32 -
-            depth * 0.03
+            depth *
+              0.03
         ),
 
       depth,
@@ -1205,12 +1568,15 @@ function buildScene(){
 
     const childT0 =
       t0 +
-      (0.32 -
-        depth * 0.03) *
-      0.6;
+      (
+        0.32 -
+        depth * 0.03
+      ) *
+        0.6;
 
     const n =
-      Math.random() < 0.55
+      Math.random() <
+      0.55
         ? 2
         : 3;
 
@@ -1264,7 +1630,8 @@ function buildScene(){
     baseX,
     baseY,
     -Math.PI / 2,
-    baseY - trunkTopY,
+    baseY -
+      trunkTopY,
     trunkW,
     0,
     T.trunkStart
@@ -1310,7 +1677,10 @@ function buildScene(){
 
   const maxT0 =
     branches.reduce(
-      (m, b) =>
+      (
+        m,
+        b
+      ) =>
         Math.max(
           m,
           b.t0 +
@@ -1329,29 +1699,55 @@ function buildScene(){
       T.trunkStart
     );
 
-  for (const b of branches){
+  for (
+    const b of branches
+  ){
     b.t0 =
       T.trunkStart +
       (
         b.t0 -
         T.trunkStart
       ) *
-      sc;
+        sc;
   }
 
-const mobile = window.innerWidth <= 600;
-const COUNT = Math.round(
-  clamp(
-    rx * ry / (mobile ? 78 : 64),
-    mobile ? 180 : 230,
-    mobile ? 280 : 360
-  )
-);
+  /*
+   * MOBILE PERFORMANCE FIX
+   *
+   * The original version could create up to
+   * 440 individual heart sprites.
+   * Use fewer sprites on smaller screens.
+   */
+  const mobile =
+    window.innerWidth <= 600;
+
+  const COUNT =
+    Math.round(
+      clamp(
+        rx * ry /
+          (
+            mobile
+              ? 78
+              : 64
+          ),
+
+        mobile
+          ? 180
+          : 230,
+
+        mobile
+          ? 280
+          : 360
+      )
+    );
 
   const baseBox =
     clamp(
-      Math.min(W, H) *
-        0.115,
+      Math.min(
+        W,
+        H
+      ) * 0.115,
+
       30,
       74
     );
@@ -1359,7 +1755,8 @@ const COUNT = Math.round(
   let guard = 0;
 
   while (
-    hearts.length < COUNT &&
+    hearts.length <
+      COUNT &&
     guard <
       COUNT * 50
   ){
@@ -1399,7 +1796,8 @@ const COUNT = Math.round(
         Math.hypot(
           u,
           v + 1
-        ) / 2.4
+        ) /
+        2.4
       );
 
     const t0 =
@@ -1462,15 +1860,23 @@ const COUNT = Math.round(
   }
 
   hearts.sort(
-    (a, b) =>
-      a.soft === b.soft
+    (
+      a,
+      b
+    ) =>
+      a.soft ===
+      b.soft
         ? a.y - b.y
         : a.soft
           ? -1
           : 1
   );
 }
+
 function drawBackground(){
+  ctx.globalAlpha =
+    1;
+
   ctx.fillStyle =
     bgGrad;
 
@@ -1484,7 +1890,185 @@ function drawBackground(){
   ctx.save();
 
   ctx.globalCompositeOperation =
-    'screen';
+    'lighter';
+
+  ctx.globalAlpha =
+    1;
+
+  ctx.fillStyle =
+    groundGrad;
+
+  ctx.fillRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+  ctx.restore();
+}
+
+function drawGodRays(
+  t,
+  intensity
+){
+  if (
+    intensity <= 0
+  ){
+    return;
+  }
+
+  ctx.save();
+
+  ctx.globalCompositeOperation =
+    'lighter';
+
+  const ox =
+    cx;
+
+  const oy =
+    cy -
+    ry * 0.35;
+
+  const R =
+    Math.hypot(
+      W,
+      H
+    ) *
+    1.1;
+
+  const rays =
+    9;
+
+  const sweep =
+    Math.sin(
+      t * 0.07
+    ) *
+    0.18;
+
+  for (
+    let i = 0;
+    i < rays;
+    i++
+  ){
+    const a =
+      -Math.PI / 2 +
+      sweep +
+      (
+        i -
+        (rays - 1) / 2
+      ) *
+        0.2;
+
+    const hw =
+      0.035 +
+      0.02 *
+        (
+          0.5 +
+          0.5 *
+            Math.sin(
+              t * 0.5 +
+              i * 1.7
+            )
+        );
+
+    const a1 =
+      a - hw;
+
+    const a2 =
+      a + hw;
+
+    const g =
+      ctx.createLinearGradient(
+        ox,
+        oy,
+        ox +
+          Math.cos(a) *
+            R,
+        oy +
+          Math.sin(a) *
+            R
+      );
+
+    g.addColorStop(
+      0,
+      `rgba(255,232,190,${0.10 * intensity})`
+    );
+
+    g.addColorStop(
+      0.5,
+      `rgba(255,214,170,${0.05 * intensity})`
+    );
+
+    g.addColorStop(
+      1,
+      'rgba(255,214,170,0)'
+    );
+
+    ctx.fillStyle =
+      g;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      ox,
+      oy
+    );
+
+    ctx.lineTo(
+      ox +
+        Math.cos(a1) *
+          R,
+
+      oy +
+        Math.sin(a1) *
+          R
+    );
+
+    ctx.lineTo(
+      ox +
+        Math.cos(a2) *
+          R,
+
+      oy +
+        Math.sin(a2) *
+          R
+    );
+
+    ctx.closePath();
+
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+function drawGlow(t){
+  const gi =
+    clamp01(
+      (
+        t -
+        T.bloomT0
+      ) /
+      (
+        T.bloomSpan *
+        0.9
+      )
+    );
+
+  if (
+    gi <= 0
+  ){
+    return;
+  }
+
+  ctx.save();
+
+  ctx.globalAlpha =
+    gi;
+
+  ctx.globalCompositeOperation =
+    'lighter';
 
   ctx.fillStyle =
     glowGrad;
@@ -1497,263 +2081,107 @@ function drawBackground(){
   );
 
   ctx.restore();
+}
 
+function drawBokeh(
+  t,
+  dt
+){
   ctx.save();
 
   ctx.globalCompositeOperation =
-    'screen';
+    'lighter';
 
   for (
     const o of orbs
   ){
-    drawSprite(
-      o.sprite,
-      o.x,
-      o.y,
-      o.r,
-      0,
-      o.alpha
-    );
-  }
+    o.y +=
+      o.vy *
+      dt;
 
-  ctx.restore();
-}
+    o.x +=
+      Math.sin(
+        t * 0.3 +
+        o.phase
+      ) *
+      o.drift;
 
-function drawGround(){
-  ctx.save();
-
-  ctx.globalCompositeOperation =
-    'screen';
-
-  ctx.fillStyle =
-    groundGrad;
-
-  ctx.fillRect(
-    0,
-    groundY - H * 0.12,
-    W,
-    H * 0.22
-  );
-
-  ctx.restore();
-}
-
-function drawBranches(t){
-  for (
-    const b of branches
-  ){
-    const p =
-      clamp01(
-        (
-          t -
-          b.t0
-        ) /
-        b.dur
-      );
-
-    if (p <= 0){
-      continue;
-    }
-
-    const q =
-      easeOutCubic(p);
-
-    const e =
-      quad(
-        b,
-        q
-      );
-
-    ctx.save();
-
-    ctx.lineCap =
-      'round';
-
-    ctx.lineJoin =
-      'round';
-
-    ctx.strokeStyle =
-      b.grad;
-
-    ctx.lineWidth =
-      lerp(
-        b.w0,
-        b.w1,
-        q
-      );
-
-    ctx.beginPath();
-
-    ctx.moveTo(
-      b.x1,
-      b.y1
-    );
-
-    const c =
-      {
-        x: b.cx,
-        y: b.cy
-      };
-
-    const end =
-      {
-        x: e.x,
-        y: e.y
-      };
-
-    /*
-     * Use a shortened quadratic
-     * path by evaluating points.
-     */
-    const steps =
-      18;
-
-    for (
-      let i = 1;
-      i <= steps;
-      i++
+    if (
+      o.y <
+      -o.r
     ){
-      const tt =
-        q *
-        (
-          i /
-          steps
-        );
+      o.y =
+        H +
+        o.r;
 
-      const pt =
-        quad(
-          b,
-          tt
+      o.x =
+        rand(
+          0,
+          W
         );
-
-      ctx.lineTo(
-        pt.x,
-        pt.y
-      );
     }
-
-    ctx.stroke();
 
     ctx.globalAlpha =
-      0.18;
+      o.alpha;
 
-    ctx.strokeStyle =
-      'rgba(255,220,205,0.8)';
+    ctx.drawImage(
+      o.sprite,
 
-    ctx.lineWidth =
-      Math.max(
-        1,
-        b.w0 * 0.14
-      );
+      o.x -
+        o.r,
 
-    ctx.beginPath();
+      o.y -
+        o.r,
 
-    ctx.moveTo(
-      b.x1,
-      b.y1
+      o.r * 2,
+
+      o.r * 2
     );
-
-    for (
-      let i = 1;
-      i <= steps;
-      i++
-    ){
-      const tt =
-        q *
-        (
-          i /
-          steps
-        );
-
-      const pt =
-        quad(
-          b,
-          tt
-        );
-
-      ctx.lineTo(
-        pt.x,
-        pt.y
-      );
-    }
-
-    ctx.stroke();
-
-    ctx.restore();
   }
+
+  ctx.restore();
 }
 
-function drawHearts(t){
-  for (
-    const h of hearts
+function drawFloaters(
+  t,
+  dt,
+  front
+){
+  const appear =
+    clamp01(
+      (
+        t -
+        0.2
+      ) /
+      1.4
+    );
+
+  if (
+    appear <= 0
   ){
-    const p =
-      clamp01(
-        (
-          t -
-          h.t0
-        ) /
-        0.46
-      );
-
-    if (p <= 0){
-      continue;
-    }
-
-    const q =
-      easeOutBack(p);
-
-    const pulse =
-      1 +
-      Math.sin(
-        t * 1.8 +
-        h.sway
-      ) *
-      0.015;
-
-    const size =
-      h.box *
-      q *
-      pulse;
-
-    const sway =
-      Math.sin(
-        t * 0.45 +
-        h.sway
-      ) *
-      h.box *
-      0.035;
-
-    const sprite =
-      h.soft
-        ? SPR.soft[h.idx]
-        : SPR.crisp[h.idx];
-
-    drawSprite(
-      sprite,
-      h.x + sway,
-      h.y,
-      size,
-      h.rot,
-      clamp01(
-        p * 1.8
-      )
-    );
+    return;
   }
-}
 
-function drawFloaters(dt){
   for (
     const f of floaters
   ){
-    f.y +=
+    if (
+      (
+        f.depth >=
+        0.6
+      ) !== front
+    ){
+      continue;
+    }
+
+    f.y -=
       f.vy *
       dt;
 
     f.x +=
       Math.sin(
-        f.phase +
-        f.y * 0.006
+        t * 0.5 +
+        f.phase
       ) *
       f.sway *
       dt;
@@ -1763,11 +2191,12 @@ function drawFloaters(dt){
       dt;
 
     if (
-      f.y >
-      H + f.box
+      f.y <
+      -f.box
     ){
       f.y =
-        -f.box;
+        H +
+        f.box;
 
       f.x =
         rand(
@@ -1776,1152 +2205,862 @@ function drawFloaters(dt){
         );
     }
 
-    const sprite =
-      f.soft
-        ? SPR.soft[f.idx]
-        : SPR.crisp[f.idx];
-
     drawSprite(
-      sprite,
+      (
+        f.soft
+          ? SPR.soft
+          : SPR.crisp
+      )[f.idx],
+
       f.x,
       f.y,
       f.box,
       f.rot,
-      f.baseA
+      f.baseA *
+        appear
     );
   }
 }
 
-function drawTwinkles(t){
+function drawBranches(
+  t
+){
+  ctx.lineCap =
+    'round';
+
+  ctx.lineJoin =
+    'round';
+
   for (
-    const s of twinkles
+    const b of branches
   ){
-    const pulse =
-      0.5 +
-      0.5 *
-      Math.sin(
-        t *
-          s.speed +
-        s.phase
+    const f =
+      clamp01(
+        (
+          t -
+          b.t0
+        ) /
+        b.dur
       );
 
+    if (
+      f <= 0
+    ){
+      continue;
+    }
+
+    const e =
+      easeOutCubic(
+        f
+      );
+
+    ctx.strokeStyle =
+      b.grad;
+
+    const steps =
+      12;
+
+    const last =
+      Math.max(
+        1,
+        Math.ceil(
+          steps * e
+        )
+      );
+
+    let prev =
+      quad(
+        b,
+        0
+      );
+
+    for (
+      let i = 1;
+      i <= last;
+      i++
+    ){
+      const tt =
+        Math.min(
+          e,
+          i / steps
+        );
+
+      const p =
+        quad(
+          b,
+          tt
+        );
+
+      ctx.lineWidth =
+        lerp(
+          b.w0,
+          b.w1,
+          tt
+        );
+
+      ctx.beginPath();
+
+      ctx.moveTo(
+        prev.x,
+        prev.y
+      );
+
+      ctx.lineTo(
+        p.x,
+        p.y
+      );
+
+      ctx.stroke();
+
+      prev =
+        p;
+    }
+  }
+}
+
+function drawHearts(
+  t
+){
+  const breathe =
+    1 +
+    Math.sin(
+      t * 0.8
+    ) *
+      0.012;
+
+  for (
+    const h of hearts
+  ){
+    const p =
+      clamp01(
+        (
+          t -
+          h.t0
+        ) /
+        0.6
+      );
+
+    if (
+      p <= 0
+    ){
+      continue;
+    }
+
+    const scale =
+      Math.max(
+        0,
+        easeOutBack(
+          p
+        )
+      );
+
+    let alpha =
+      clamp01(
+        p * 1.7
+      );
+
+    if (
+      h.soft
+    ){
+      alpha *=
+        0.8;
+    }
+
+    const settled =
+      clamp01(
+        (
+          t -
+          h.t0 -
+          0.6
+        ) /
+        0.7
+      );
+
+    const sway =
+      settled *
+      Math.sin(
+        t * 1.5 +
+        h.sway
+      ) *
+      (
+        h.box *
+        0.05
+      );
+
+    const rise =
+      (
+        1 -
+        easeOutCubic(
+          p
+        )
+      ) *
+      h.box *
+      0.45;
+
+    const hx =
+      cx +
+      (
+        h.x -
+        cx
+      ) *
+        breathe +
+      sway;
+
+    const hy =
+      cy +
+      (
+        h.y -
+        cy
+      ) *
+        breathe -
+      rise;
+
+    drawSprite(
+      (
+        h.soft
+          ? SPR.soft
+          : SPR.crisp
+      )[h.idx],
+
+      hx,
+      hy,
+
+      h.box *
+        scale,
+
+      h.rot +
+        sway *
+          0.012,
+
+      alpha
+    );
+  }
+}
+
+function updateTwinkles(
+  t,
+  dt
+){
+  const active =
+    t >
+    T.bloomT0 +
+      T.bloomSpan *
+        0.45;
+
+  if (
+    active &&
+    twinkles.length <
+      9 &&
+    Math.random() <
+      0.5
+  ){
+    const h =
+      hearts[
+        (
+          Math.random() *
+          hearts.length
+        ) | 0
+      ];
+
+    if (h){
+      twinkles.push({
+        x:
+          h.x,
+
+        y:
+          h.y,
+
+        size:
+          rand(
+            0.6,
+            1.3
+          ) *
+          (
+            Math.min(
+              W,
+              H
+            ) *
+            0.05
+          ),
+
+        age:
+          0,
+
+        life:
+          rand(
+            0.7,
+            1.2
+          ),
+
+        rot:
+          rand(
+            0,
+            6.28
+          )
+      });
+    }
+  }
+
+  ctx.save();
+
+  ctx.globalCompositeOperation =
+    'lighter';
+
+  for (
+    let i =
+      twinkles.length -
+      1;
+
+    i >= 0;
+
+    i--
+  ){
+    const s =
+      twinkles[i];
+
+    s.age +=
+      dt;
+
+    const k =
+      s.age /
+      s.life;
+
+    if (
+      k >= 1
+    ){
+      twinkles.splice(
+        i,
+        1
+      );
+
+      continue;
+    }
+
     const a =
-      s.alpha *
-      pulse;
+      Math.sin(
+        k *
+          Math.PI
+      );
 
     drawSprite(
       SPARKLE,
+
       s.x,
       s.y,
-      s.size,
+
+      s.size *
+        (
+          0.6 +
+          0.4 * a
+        ),
+
+      s.rot +
+        k * 1.2,
+
+      a
+    );
+  }
+
+  ctx.restore();
+}
+
+function spawnPetal(){
+  const h =
+    hearts[
+      (
+        Math.random() *
+        hearts.length
+      ) | 0
+    ];
+
+  if (!h){
+    return;
+  }
+
+  petals.push({
+    x:
+      h.x +
+      rand(
+        -8,
+        8
+      ),
+
+    y:
+      h.y +
+      rand(
+        -8,
+        8
+      ),
+
+    vy:
+      rand(
+        14,
+        30
+      ),
+
+    vx:
+      rand(
+        -8,
+        8
+      ),
+
+    sway:
+      rand(
+        0.6,
+        1.4
+      ),
+
+    phase:
+      rand(
+        0,
+        6.28
+      ),
+
+    box:
+      h.box *
+      rand(
+        0.34,
+        0.6
+      ),
+
+    idx:
+      h.idx,
+
+    rot:
+      rand(
+        0,
+        6.28
+      ),
+
+    vrot:
+      rand(
+        -1.4,
+        1.4
+      ),
+
+    age:
       0,
+
+    land:
+      groundY +
+      rand(
+        -6,
+        H * 0.05
+      )
+  });
+}
+
+function drawPetals(
+  t,
+  dt
+){
+  for (
+    let i =
+      petals.length -
+      1;
+
+    i >= 0;
+
+    i--
+  ){
+    const p =
+      petals[i];
+
+    p.age +=
+      dt;
+
+    p.vy +=
+      8 * dt;
+
+    p.x +=
+      (
+        p.vx +
+        Math.sin(
+          t *
+            p.sway +
+          p.phase
+        ) *
+          16
+      ) *
+      dt;
+
+    p.y +=
+      p.vy *
+      dt;
+
+    p.rot +=
+      p.vrot *
+      dt;
+
+    if (
+      p.y >=
+      p.land
+    ){
+      rested.push({
+        x:
+          clamp(
+            p.x,
+            6,
+            W - 6
+          ),
+
+        y:
+          p.land,
+
+        box:
+          p.box,
+
+        idx:
+          p.idx,
+
+        rot:
+          p.rot,
+
+        a:
+          rand(
+            0.7,
+            0.95
+          )
+      });
+
+      if (
+        rested.length >
+        90
+      ){
+        rested.shift();
+      }
+
+      petals.splice(
+        i,
+        1
+      );
+
+      continue;
+    }
+
+    const a =
+      p.age <
+      0.3
+        ? p.age /
+          0.3
+        : 1;
+
+    drawSprite(
+      SPR.crisp[
+        p.idx
+      ],
+
+      p.x,
+      p.y,
+      p.box,
+      p.rot,
       a
     );
   }
 }
 
-function drawTreeFrame(t, dt){
-  ctx.clearRect(
-    0,
-    0,
-    W,
-    H
-  );
+function drawRested(){
+  for (
+    const r of rested
+  ){
+    drawSprite(
+      SPR.crisp[
+        r.idx
+      ],
 
-  drawBackground();
+      r.x,
+      r.y,
 
-  drawGround();
+      r.box,
 
-  drawBranches(t);
+      r.rot,
 
-  drawHearts(t);
-
-  drawFloaters(dt);
-
-  drawTwinkles(t);
-}
-
-/* ============================================================
-   TREE RESIZE
-   ============================================================ */
-
-function resizeTree(){
-  const rect =
-    canvas.getBoundingClientRect();
-
-  W =
-    Math.max(
-      1,
-      rect.width
+      r.a
     );
-
-  H =
-    Math.max(
-      1,
-      rect.height
-    );
-
-  dpr =
-    Math.min(
-      window.devicePixelRatio || 1,
-      2
-    );
-
-  canvas.width =
-    Math.round(
-      W * dpr
-    );
-
-  canvas.height =
-    Math.round(
-      H * dpr
-    );
-
-  ctx.setTransform(
-    dpr,
-    0,
-    0,
-    dpr,
-    0,
-    0
-  );
-
-  buildScene();
-}
-
-/*
- * Important mobile/GitHub Pages fix:
- * do not rebuild the scene continuously during resize.
- * Mobile browsers can fire many resize events while their
- * address bar expands/collapses, which previously caused the
- * canvas and all sprites to be regenerated repeatedly.
- */
-let resizeTimer = 0;
-
-window.addEventListener(
-  'resize',
-  () => {
-    clearTimeout(
-      resizeTimer
-    );
-
-    resizeTimer =
-      setTimeout(
-        resizeTree,
-        120
-      );
-  },
-  {
-    passive: true
   }
-);
+}
 
-/* ============================================================
-   TREE LOOP
-   ============================================================ */
+function showWish(on){
+  wishEl.classList.toggle(
+    'is-in',
+    on
+  );
+}
 
-let treeRunning =
+/* the tree's own rAF: plays once from treeStart(), then holds, living */
+let treeStartT = 0,
+    treeLastT = 0,
+    treeRAF = 0,
+    lastPetal = 0,
+    replayArmed = false;
+
+window.bdayDone =
   false;
 
-let treeStart =
-  0;
+function treeFrame(
+  now
+){
+  if (
+    !treeStartT
+  ){
+    treeStartT =
+      now;
 
-let treeLast =
-  0;
-
-function treeLoop(now){
-  if (!treeRunning){
-    return;
-  }
-
-  if (!treeStart){
-    treeStart =
+    treeLastT =
       now;
   }
 
-  if (!treeLast){
-    treeLast =
-      now;
-  }
+  const t =
+    (
+      now -
+      treeStartT
+    ) /
+    1000;
 
   const dt =
     Math.min(
       0.05,
       (
         now -
-        treeLast
-      ) / 1000
+        treeLastT
+      ) /
+      1000
     );
 
-  treeLast =
+  treeLastT =
     now;
 
-  const t =
-    (
-      now -
-      treeStart
-    ) / 1000;
+  const rays =
+    clamp01(
+      (
+        t -
+        T.bloomT0
+      ) /
+      T.bloomSpan
+    );
 
-  drawTreeFrame(
+  drawBackground();
+
+  drawGodRays(
+    t,
+    rays
+  );
+
+  drawGlow(
+    t
+  );
+
+  drawBokeh(
+    t,
+    dt
+  );
+
+  drawFloaters(
+    t,
+    dt,
+    false
+  );
+
+  drawBranches(
+    t
+  );
+
+  drawHearts(
+    t
+  );
+
+  updateTwinkles(
     t,
     dt
   );
 
   if (
-    t <
-    T.done
+    t >
+      T.petalT0 &&
+    now -
+      lastPetal >
+      150
   ){
+    spawnPetal();
+    spawnPetal();
+
+    lastPetal =
+      now;
+  }
+
+  drawPetals(
+    t,
+    dt
+  );
+
+  drawRested();
+
+  drawFloaters(
+    t,
+    dt,
+    true
+  );
+
+  showWish(
+    t >=
+    T.noteStart
+  );
+
+  /*
+   * FREEZE FIX
+   *
+   * The original code marked the animation as done,
+   * but still requested another animation frame.
+   * Part 3 will replace this loop with the corrected
+   * termination logic.
+   */
+
+  if (
+    !window.bdayDone &&
+    t >= T.done
+  ){
+    window.bdayDone =
+      true;
+  }
+
+  if (
+    !replayArmed &&
+    t >=
+      T.done +
+      1.0
+  ){
+    replayArmed =
+      true;
+
+    armReplay();
+  }
+
+  treeRAF =
     requestAnimationFrame(
-      treeLoop
-    );
-  } else {
-    treeRunning =
-      false;
-
-    /*
-     * One final frame so the finished
-     * tree remains perfectly still.
-     */
-    drawTreeFrame(
-      T.done,
-      0
-    );
-  }
-}
-
-function startTree(){
-  if (treeRunning){
-    return;
-  }
-
-  resizeTree();
-
-  treeRunning =
-    true;
-
-  treeStart =
-    0;
-
-  treeLast =
-    0;
-
-  cue('tree-start');
-
-  requestAnimationFrame(
-    treeLoop
-  );
-}
-
-/* ============================================================
-   ARCHERY
-   ============================================================ */
-
-let dragging =
-  false;
-
-let fired =
-  false;
-
-let drawAmount =
-  0;
-
-let pointerStartY =
-  0;
-
-let pointerY =
-  0;
-
-let bowX =
-  0;
-
-let bowY =
-  0;
-
-let shotX =
-  0;
-
-let shotY =
-  0;
-
-let shotVX =
-  0;
-
-let shotVY =
-  0;
-
-function getBowMetrics(){
-  const r =
-    bow.getBoundingClientRect();
-
-  bowX =
-    r.left +
-    r.width *
-      0.5;
-
-  bowY =
-    r.top +
-    r.height *
-      0.5;
-}
-
-function setString(draw){
-  const max =
-    125;
-
-  const d =
-    clamp(
-      draw,
-      0,
-      1
-    );
-
-  const y =
-    d *
-    max;
-
-  strL.style.transform =
-    `translateY(${y}px)`;
-
-  strR.style.transform =
-    `translateY(${y}px)`;
-
-  arrow.style.transform =
-    `translateY(${y}px)`;
-}
-
-function resetArchery(){
-  dragging =
-    false;
-
-  fired =
-    false;
-
-  drawAmount =
-    0;
-
-  setString(0);
-
-  arrow.style.opacity =
-    '1';
-
-  arrow.style.transform =
-    'translateY(0px)';
-
-  target.style.opacity =
-    '1';
-
-  targetHeart.style.transform =
-    '';
-
-  aim.style.opacity =
-    '0';
-
-  gsap.set(
-    flood,
-    {
-      scale: 0,
-      opacity: 0
-    }
-  );
-
-  gsap.set(
-    field,
-    {
-      opacity: 0,
-      scale: 1
-    }
-  );
-
-  gsap.set(
-    camera,
-    {
-      scale: 1,
-      x: 0,
-      y: 0
-    }
-  );
-
-  gsap.set(
-    fgrid,
-    {
-      opacity: 0
-    }
-  );
-
-  gsap.set(
-    kEyebrow,
-    {
-      opacity: 0,
-      y: 30
-    }
-  );
-
-  gsap.set(
-    kSub,
-    {
-      opacity: 0,
-      y: 30
-    }
-  );
-
-  gsap.set(
-    uline,
-    {
-      opacity: 0,
-      strokeDashoffset:
-        1000
-    }
-  );
-
-  gsap.set(
-    [
-      barTop,
-      barBot
-    ],
-    {
-      yPercent: 0
-    }
-  );
-
-  gsap.set(
-    bloom,
-    {
-      opacity: 0,
-      scale: 0.5
-    }
-  );
-
-  wishEl.innerHTML =
-    '';
-
-  replay.style.opacity =
-    '0';
-
-  replay.style.pointerEvents =
-    'none';
-}
-
-function updateAim(){
-  if (!dragging){
-    aim.style.opacity =
-      '0';
-
-    return;
-  }
-
-  const r =
-    target.getBoundingClientRect();
-
-  const tx =
-    r.left +
-    r.width * 0.5;
-
-  const ty =
-    r.top +
-    r.height * 0.5;
-
-  const dx =
-    tx -
-    bowX;
-
-  const dy =
-    ty -
-    bowY;
-
-  const angle =
-    Math.atan2(
-      dy,
-      dx
-    );
-
-  aim.style.opacity =
-    '1';
-
-  aim.style.left =
-    `${bowX}px`;
-
-  aim.style.top =
-    `${bowY}px`;
-
-  aim.style.transform =
-    `rotate(${angle}rad)`;
-}
-
-function drawBow(
-  amount
-){
-  const d =
-    clamp01(amount);
-
-  const pull =
-    d *
-    125;
-
-  strL.style.transform =
-    `translateY(${pull}px)`;
-
-  strR.style.transform =
-    `translateY(${pull}px)`;
-
-  arrow.style.transform =
-    `translateY(${pull}px)`;
-}
-
-function fireArrow(){
-  if (
-    fired ||
-    drawAmount < 0.08
-  ){
-    return;
-  }
-
-  fired =
-    true;
-
-  dragging =
-    false;
-
-  aim.style.opacity =
-    '0';
-
-  cue('arrow-fire');
-
-  const a =
-    arrow.getBoundingClientRect();
-
-  const t =
-    target.getBoundingClientRect();
-
-  const startX =
-    a.left +
-    a.width * 0.5;
-
-  const startY =
-    a.top +
-    a.height * 0.5;
-
-  const targetX =
-    t.left +
-    t.width * 0.5;
-
-  const targetY =
-    t.top +
-    t.height * 0.5;
-
-  const dx =
-    targetX -
-    startX;
-
-  const dy =
-    targetY -
-    startY;
-
-  const distance =
-    Math.hypot(
-      dx,
-      dy
-    );
-
-  const duration =
-    clamp(
-      distance /
-        950,
-      0.42,
-      0.95
-    );
-
-  gsap.to(
-    arrow,
-    {
-      x: dx,
-      y: dy,
-      duration,
-      ease: 'power2.in',
-      onComplete:
-        hitHeart
-    }
-  );
-}
-
-function hitHeart(){
-  cue('heart-hit');
-
-  gsap.killTweensOf(
-    targetHeart
-  );
-
-  gsap.timeline()
-    .to(
-      targetHeart,
-      {
-        scale: 1.25,
-        duration: 0.08,
-        ease: 'power2.out'
-      }
-    )
-    .to(
-      targetHeart,
-      {
-        scale: 0.88,
-        duration: 0.12,
-        ease: 'power2.inOut'
-      }
-    )
-    .to(
-      targetHeart,
-      {
-        scale: 1,
-        duration: 0.12,
-        ease: 'back.out(2)'
-      }
-    );
-
-  gsap.to(
-    target,
-    {
-      y: 140,
-      rotation: 18,
-      opacity: 0,
-      duration: 0.62,
-      ease: 'power2.in',
-      onComplete(){
-        playAct2();
-      }
-    }
-  );
-}
-
-/* ============================================================
-   POINTER / TOUCH / KEYBOARD
-   ============================================================ */
-
-function pointerDown(e){
-  if (
-    fired ||
-    archery.classList.contains(
-      'is-done'
-    )
-  ){
-    return;
-  }
-
-  dragging =
-    true;
-
-  pointerStartY =
-    e.clientY;
-
-  pointerY =
-    e.clientY;
-
-  getBowMetrics();
-
-  cue('draw-start');
-
-  updateAim();
-
-  try {
-    archery.setPointerCapture(
-      e.pointerId
-    );
-  } catch (_) {}
-}
-
-function pointerMove(e){
-  if (!dragging){
-    return;
-  }
-
-  pointerY =
-    e.clientY;
-
-  const delta =
-    pointerY -
-    pointerStartY;
-
-  drawAmount =
-    clamp01(
-      delta / 125
-    );
-
-  drawBow(
-    drawAmount
-  );
-
-  updateAim();
-}
-
-function pointerUp(e){
-  if (!dragging){
-    return;
-  }
-
-  dragging =
-    false;
-
-  try {
-    archery.releasePointerCapture(
-      e.pointerId
-    );
-  } catch (_) {}
-
-  if (
-    drawAmount >
-    0.08
-  ){
-    fireArrow();
-  } else {
-    gsap.to(
-      {
-        value:
-          drawAmount
-      },
-      {
-        value: 0,
-        duration: 0.2,
-        ease: 'power2.out',
-        onUpdate(){
-          drawBow(
-            this.targets()[0].value
-          );
-        }
-      }
-    );
-  }
-}
-
-archery.addEventListener(
-  'pointerdown',
-  pointerDown
-);
-
-archery.addEventListener(
-  'pointermove',
-  pointerMove
-);
-
-archery.addEventListener(
-  'pointerup',
-  pointerUp
-);
-
-archery.addEventListener(
-  'pointercancel',
-  pointerUp
-);
-
-window.addEventListener(
-  'keydown',
-  (e) => {
-    if (
-      e.key ===
-      ' '
-    ){
-      e.preventDefault();
-
-      if (
-        !fired
-      ){
-        if (
-          !dragging
-        ){
-          dragging =
-            true;
-
-          getBowMetrics();
-
-          cue(
-            'draw-start'
-          );
-        }
-
-        drawAmount =
-          clamp01(
-            drawAmount +
-            0.08
-          );
-
-        drawBow(
-          drawAmount
-        );
-
-        updateAim();
-      }
-    }
-
-    if (
-      e.key ===
-      'Enter'
-    ){
-      if (
-        dragging
-      ){
-        fireArrow();
-      }
-    }
-  }
-);
-
-window.addEventListener(
-  'keyup',
-  (e) => {
-    if (
-      e.key ===
-      ' '
-    ){
-      if (
-        dragging
-      ){
-        fireArrow();
-      }
-    }
-  }
-);
-
-/* ============================================================
-   ACT 2 — ROSE FLOOD
-   ============================================================ */
-
-function playAct2(){
-  cue('rose-flood');
-
-  gsap.timeline({
-    defaults: {
-      ease:
-        'power2.out'
-    }
-  })
-  .to(
-    flood,
-    {
-      scale: 1,
-      opacity: 1,
-      duration: 1.25,
-      ease:
-        'power3.inOut'
-    }
-  )
-  .to(
-    hero,
-    {
-      opacity: 0,
-      duration: 0.2
-    },
-    '<0.85'
-  )
-  .set(
-    archery,
-    {
-      pointerEvents:
-        'none'
-    }
-  )
-  .call(
-    playAct3
-  );
-}
-
-/* ============================================================
-   ACT 3 — WISH
-   ============================================================ */
-
-const wishText =
-  'Happy Birthday';
-
-function splitWish(){
-  wishEl.innerHTML =
-    '';
-
-  for (
-    const ch of wishText
-  ){
-    const span =
-      document.createElement(
-        'span'
-      );
-
-    span.textContent =
-      ch === ' '
-        ? '\u00A0'
-        : ch;
-
-    span.className =
-      'wish__glyph';
-
-    wishEl.appendChild(
-      span
-    );
-  }
-
-  return [
-    ...wishEl.querySelectorAll(
-      '.wish__glyph'
-    )
-  ];
-}
-
-function playAct3(){
-  cue('wish-start');
-
-  const glyphs =
-    splitWish();
-
-  gsap.timeline()
-    .to(
-      field,
-      {
-        opacity: 1,
-        duration: 0.2
-      }
-    )
-    .to(
-      camera,
-      {
-        scale: 1.08,
-        duration: 4.2,
-        ease: 'none'
-      },
-      '<'
-    )
-    .to(
-      fgrid,
-      {
-        opacity: 1,
-        duration: 0.5
-      },
-      '<0.25'
-    )
-    .to(
-      kEyebrow,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.65,
-        ease:
-          'power3.out'
-      },
-      '<0.1'
-    )
-    .to(
-      kSub,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.65,
-        ease:
-          'power3.out'
-      },
-      '<0.15'
-    )
-    .to(
-      glyphs,
-      {
-        opacity: 1,
-        y: 0,
-        rotation: 0,
-        stagger: 0.055,
-        duration: 0.62,
-        ease:
-          'back.out(1.5)'
-      },
-      '<0.12'
-    )
-    .to(
-      uline,
-      {
-        opacity: 1,
-        duration: 0.1
-      },
-      '<0.18'
-    )
-    .to(
-      uline,
-      {
-        drawn: 1,
-        duration: 1.1,
-        ease:
-          'power2.inOut'
-      }
-    )
-    .to(
-      [
-        barTop,
-        barBot
-      ],
-      {
-        yPercent:
-          (i) =>
-            i === 0
-              ? -100
-              : 100,
-        duration: 0.9,
-        ease:
-          'power3.inOut'
-      },
-      '+=0.25'
-    )
-    .call(
-      () => {
-        cue('wish-done');
-        playAct4();
-      }
+      treeFrame
     );
 }
-
-/* ============================================================
-   ACT 4 — TREE
-   ============================================================ */
-
-function playAct4(){
-  cue('tree-act4');
-
-  gsap.to(
-    bloom,
-    {
-      opacity: 1,
-      scale: 1,
-      duration: 0.8,
-      ease:
-        'power2.out',
-      onComplete(){
-        startTree();
-      }
-    }
-  );
-}
-
-/* ============================================================
-   REPLAY
-   ============================================================ */
-
-function showReplay(){
-  replay.style.opacity =
-    '1';
-
-  replay.style.pointerEvents =
-    'auto';
-}
-
-function replayFilm(){
-  cue('replay');
-
-  gsap.killTweensOf(
-    '*'
-  );
-
-  treeRunning =
-    false;
-
-  treeStart =
-    0;
-
-  treeLast =
-    0;
-
-  resetArchery();
-
-  gsap.set(
-    hero,
-    {
-      opacity: 1
-    }
-  );
-
-  gsap.set(
-    archery,
-    {
-      pointerEvents:
-        'auto'
-    }
-  );
-
-  setTimeout(
-    () => {
-      cue('film-start');
-
-      gsap.to(
-        targetHeart,
-        {
-          scale: 1,
-          duration: 0.2
-        }
-      );
-    },
-    50
-  );
-}
-
-replay.addEventListener(
-  'click',
-  replayFilm
-);
-
-/* ============================================================
-   INITIALIZATION
-   ============================================================ */
-
-function init(){
-  /*
-   * Build expensive image sprites exactly once before the
-   * first animation frame. This prevents the mobile browser
-   * from freezing while the page is trying to render.
-   */
-  buildSprites();
 
   /*
-   * Wait for the browser to finish laying out the page before
-   * measuring the canvas. This is particularly important on
-   * GitHub Pages/mobile browsers.
+   * FREEZE FIX:
+   * Once the tree reaches T.done, stop scheduling
+   * requestAnimationFrame. Draw the final scene once,
+   * then wait for replay.
    */
-  requestAnimationFrame(
-    () => {
-      resizeTree();
+  if (t >= T.done){
+    window.bdayDone = true;
 
-      resetArchery();
+    drawFinal();
 
-      cue('film-start');
+    if (!replayArmed){
+      replayArmed = true;
+      armReplay();
     }
+
+    treeRAF = 0;
+    return;
+  }
+
+  treeRAF =
+    requestAnimationFrame(
+      treeFrame
+    );
+}
+
+function treeStart(){
+  treeStartT = 0;
+  treeLastT = 0;
+  lastPetal = 0;
+  replayArmed = false;
+  window.bdayDone = false;
+
+  cue('grow');
+
+  buildScene();
+
+  if (!treeRAF){
+    treeRAF =
+      requestAnimationFrame(
+        treeFrame
+      );
+  }
+}
+
+function treeStop(){
+  if (treeRAF){
+    cancelAnimationFrame(
+      treeRAF
+    );
+
+    treeRAF = 0;
+  }
+
+  ctx.clearRect(
+    0,
+    0,
+    W,
+    H
   );
 }
 
-init();
-
-/* ============================================================
-   OPTIONAL RECORDING HOOK
-   ============================================================ */
-
-if (isRecord){
-  recT0 =
-    performance.now();
-}
 function drawFinal(){
   buildScene();
+
   drawBackground();
-  drawGodRays(0, 1);
-  drawGlow(T.done);
-  drawBokeh(0, 0);
-  drawFloaters(99, 0, false);
 
-  drawBranches(99);
-  drawHearts(99);
+  drawGodRays(
+    0,
+    1
+  );
 
-  for (let i = 0; i < 40; i++){
+  drawGlow(
+    T.done
+  );
+
+  drawBokeh(
+    0,
+    0
+  );
+
+  drawFloaters(
+    99,
+    0,
+    false
+  );
+
+  drawBranches(
+    99
+  );
+
+  drawHearts(
+    99
+  );
+
+  for (
+    let i = 0;
+    i < 40;
+    i++
+  ){
     const h =
       hearts[
-        (Math.random() * hearts.length) | 0
+        (
+          Math.random() *
+          hearts.length
+        ) | 0
       ];
 
     if (h){
       rested.push({
-        x: clamp(
-          h.x +
-          rand(
-            -W * 0.3,
-            W * 0.3
+        x:
+          clamp(
+            h.x +
+            rand(
+              -W * 0.3,
+              W * 0.3
+            ),
+            6,
+            W - 6
           ),
-          6,
-          W - 6
-        ),
 
         y:
           groundY +
@@ -2942,12 +3081,14 @@ function drawFinal(){
             6.28
           ),
 
-        a: 0.85
+        a:
+          0.85
       });
     }
   }
 
   drawRested();
+
   drawFloaters(
     99,
     0,
@@ -2956,7 +3097,8 @@ function drawFinal(){
 
   showWish(true);
 
-  window.bdayDone = true;
+  window.bdayDone =
+    true;
 }
 
 /* ============================================================
@@ -2964,30 +3106,37 @@ function drawFinal(){
    ============================================================ */
 
 /* the two headline words become per-glyph spans so each hinges up on its own */
+
 function splitWord(el){
   const chars =
-    [...el.textContent];
+    [
+      ...el.textContent
+    ];
 
   el.textContent = '';
 
-  return chars.map((c) => {
-    const s =
-      document.createElement(
-        'span'
+  return chars.map(
+    (c) => {
+      const s =
+        document.createElement(
+          'span'
+        );
+
+      s.className =
+        'hl__ch';
+
+      s.textContent =
+        c === ' '
+          ? ' '
+          : c;
+
+      el.appendChild(
+        s
       );
 
-    s.className =
-      'hl__ch';
-
-    s.textContent =
-      c === ' '
-        ? ' '
-        : c;
-
-    el.appendChild(s);
-
-    return s;
-  });
+      return s;
+    }
+  );
 }
 
 const line1Chars =
@@ -3006,6 +3155,7 @@ const kChars = [
 ];
 
 /* drifting light motes behind the scene */
+
 function buildMotes(){
   motes.innerHTML = '';
 
@@ -3033,12 +3183,20 @@ function buildMotes(){
       `${s}px`;
 
     m.style.left =
-      `${rand(4, 96)}%`;
+      `${rand(
+        4,
+        96
+      )}%`;
 
     m.style.top =
-      `${rand(10, 96)}%`;
+      `${rand(
+        10,
+        96
+      )}%`;
 
-    motes.appendChild(m);
+    motes.appendChild(
+      m
+    );
 
     gsap.set(
       m,
@@ -3072,8 +3230,11 @@ function buildMotes(){
             14
           ),
 
-        repeat: -1,
-        yoyo: true,
+        repeat:
+          -1,
+
+        yoyo:
+          true,
 
         ease:
           'sine.inOut',
@@ -3101,8 +3262,11 @@ function buildMotes(){
             5
           ),
 
-        repeat: -1,
-        yoyo: true,
+        repeat:
+          -1,
+
+        yoyo:
+          true,
 
         ease:
           'sine.inOut'
@@ -3130,8 +3294,8 @@ let svgScale = 1,
 let pullUX = 0,
     pullUY = 1;
 
-/* string nock, in bow viewBox units */
-const REST_NOCK = 96;
+const REST_NOCK =
+  96;
 
 const nockProxy = {
   val:
@@ -3159,12 +3323,6 @@ function applyNock(){
 }
 
 function refreshRig(){
-  /*
-   * The grip is anchored here, and the heart sits at its layout
-   * centre — using the layout point, not a live rect, keeps the
-   * aim steady even while the heart is scaling in.
-   */
-
   const gripX =
     W * 0.24;
 
@@ -3176,10 +3334,6 @@ function refreshRig(){
 
   const heartY =
     H * 0.33;
-
-  /*
-   * Rotation so local "up" (0,-1) maps to the grip→heart direction.
-   */
 
   const aimRad =
     Math.atan2(
@@ -3196,11 +3350,6 @@ function refreshRig(){
     Math.cos(
       aimRad
     );
-
-  /*
-   * #bow / #arrow are SVG — no offset* — so measure rects in the
-   * rig's LOCAL frame: neutralise the rig transform first.
-   */
 
   nockProxy.val =
     REST_NOCK;
@@ -3277,10 +3426,6 @@ function refreshRig(){
       (205 / 220) *
         rR.height
     );
-
-  /*
-   * Anchor the grip at (gripX,gripY) and rotate the rig around it.
-   */
 
   archery.style.left =
     (
@@ -3369,6 +3514,7 @@ function setDraw(d){
 }
 
 /* the target heart's beat — gentle, alive; killed the instant we fire */
+
 let beatTL = null;
 
 function startBeat(){
@@ -3389,8 +3535,11 @@ function startBeat(){
 
   beatTL =
     gsap.timeline({
-      repeat: -1,
-      repeatDelay: 0.5
+      repeat:
+        -1,
+
+      repeatDelay:
+        0.5
     });
 
   beatTL
@@ -3473,7 +3622,10 @@ function stopBeat(){
 }
 
 /* a little burst of hearts + sparks where the arrow strikes */
-function miniHeartSVG(fill){
+
+function miniHeartSVG(
+  fill
+){
   return `<svg viewBox="0 0 24 22" width="100%" height="100%"><path d="M12 20C5.5 15 1.5 11.4 1.5 6.9 1.5 3.6 4 1.5 7 1.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3 0 5.5 2.1 5.5 5.4C23.5 11.4 19.5 15 12 20Z" fill="${fill}"/></svg>`;
 }
 
@@ -3492,8 +3644,7 @@ function burstHearts(){
   const oy =
     r.top -
     hr.top +
-    r.height *
-      0.42;
+    r.height * 0.42;
 
   const cols = [
     '#ff6f97',
@@ -3526,8 +3677,14 @@ function burstHearts(){
 
     const s =
       heart
-        ? rand(12, 22)
-        : rand(4, 8);
+        ? rand(
+            12,
+            22
+          )
+        : rand(
+            4,
+            8
+          );
 
     el.style.cssText =
       `position:absolute;left:${ox}px;top:${oy}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;pointer-events:none;z-index:4;`;
@@ -3545,7 +3702,9 @@ function burstHearts(){
         'radial-gradient(circle,#fff,rgba(255,210,150,0) 70%)';
     }
 
-    frag.appendChild(el);
+    frag.appendChild(
+      el
+    );
 
     nodes.push({
       el,
@@ -3582,11 +3741,15 @@ function burstHearts(){
         el,
         {
           x:
-            Math.cos(ang) *
+            Math.cos(
+              ang
+            ) *
             dist,
 
           y:
-            Math.sin(ang) *
+            Math.sin(
+              ang
+            ) *
               dist -
             rand(
               10,
@@ -3625,7 +3788,10 @@ function burstHearts(){
         el,
         {
           opacity: 0,
-          duration: 0.5,
+
+          duration:
+            0.5,
+
           delay:
             rand(
               0.35,
@@ -3647,10 +3813,6 @@ function burstHearts(){
 /* --- the shot + Acts 2–3 timeline ------------------------------------------ */
 
 function shotGeom(){
-  /*
-   * Flight distance = straight-line from the arrow tip to the heart.
-   */
-
   const tipR =
     tip.getBoundingClientRect();
 
@@ -3741,19 +3903,18 @@ function shotGeom(){
 
     floodScale:
       (
-        distC *
-        1.12
+        distC * 1.12
       ) / 70,
 
     bloomScale:
       (
-        reach *
-        1.2
+        reach * 1.2
       ) / 30
   };
 }
 
-let filmTL = null;
+let filmTL =
+  null;
 
 function buildFilm(m){
   const t =
@@ -3783,8 +3944,6 @@ function buildFilm(m){
         }
     });
 
-  /* reset (t=0) */
-
   t.set(
     target,
     {
@@ -3794,137 +3953,113 @@ function buildFilm(m){
       opacity: 1
     }
   )
+
   .set(
     arrow,
     {
       opacity: 1,
       x: arrowBaseX,
-      y: m.arrowStartY,
+      y:
+        m.arrowStartY,
       scaleY: 1
     }
   )
+
   .set(
-    [flood, bloom],
+    [
+      flood,
+      bloom
+    ],
     {
       autoAlpha: 0,
       scale: 0.001,
       x: 0,
       y: 0
     }
-  )
-  .set(
-    flood,
-    {
+  );
+  
+      .set(flood, {
       x: m.fx,
       y: m.fy
-    }
-  )
-  .set(
-    field,
-    {
+    })
+
+    .set(field, {
       autoAlpha: 0
-    }
-  )
-  .set(
-    '.blob',
-    {
+    })
+
+    .set('.blob', {
       opacity: 0
-    }
-  )
-  .set(
-    camera,
-    {
+    })
+
+    .set(camera, {
       scale: 1,
       yPercent: 0
-    }
-  )
-  .set(
-    fgrid,
-    {
+    })
+
+    .set(fgrid, {
       xPercent: 0,
       yPercent: 0
-    }
-  )
-  .set(
-    barTop,
-    {
+    })
+
+    .set(barTop, {
       yPercent: -100
-    }
-  )
-  .set(
-    barBot,
-    {
+    })
+
+    .set(barBot, {
       yPercent: 100
-    }
-  )
-  .set(
-    kEyebrow,
-    {
+    })
+
+    .set(kEyebrow, {
       opacity: 0,
       y: 12
-    }
-  )
-  .set(
-    kSub,
-    {
+    })
+
+    .set(kSub, {
       opacity: 0,
       y: 12
-    }
-  )
-  .set(
-    kChars,
-    {
+    })
+
+    .set(kChars, {
       transformPerspective: 620,
       transformOrigin:
         '50% 100%',
       yPercent: 135,
       rotationX: -82
-    }
-  )
-  .set(
-    uline,
-    {
-      drawn: 0
-    }
-  );
+    })
 
-  /* --- the shot: string snaps, arrow flies up into the heart -------- */
+    .set(uline, {
+      drawn: 0
+    });
+
+  /* --- the shot: string snaps, arrow flies into the heart --- */
 
   t.fromTo(
     nockProxy,
     {
-      val:
-        m.drawnNock
+      val: m.drawnNock
     },
     {
-      val:
-        REST_NOCK,
-
-      duration:
-        0.5,
-
+      val: REST_NOCK,
+      duration: 0.5,
       ease:
         'elastic.out(1,0.34)',
-
       onUpdate:
         applyNock
     },
     0
   )
+
   .to(
     arrow,
     {
-      y:
-        m.arrowFlyY,
-
-      duration:
-        0.26,
-
+      y: m.arrowFlyY,
+      duration: 0.26,
       ease:
         'power2.in'
     },
     0
   )
+
   .to(
     arrow,
     {
@@ -3935,6 +4070,7 @@ function buildFilm(m){
     },
     0
   )
+
   .to(
     arrow,
     {
@@ -3945,6 +4081,7 @@ function buildFilm(m){
     },
     0.16
   )
+
   .to(
     aim,
     {
@@ -3953,6 +4090,7 @@ function buildFilm(m){
     },
     0
   )
+
   .to(
     [eyebrow, hint],
     {
@@ -3970,6 +4108,7 @@ function buildFilm(m){
     burstHearts,
     0.26
   )
+
   .to(
     target,
     {
@@ -3981,6 +4120,7 @@ function buildFilm(m){
     },
     0.26
   )
+
   .to(
     target,
     {
@@ -3992,6 +4132,7 @@ function buildFilm(m){
     },
     0.32
   )
+
   .to(
     target,
     {
@@ -4002,6 +4143,7 @@ function buildFilm(m){
     },
     0.26
   )
+
   .to(
     target,
     {
@@ -4012,6 +4154,7 @@ function buildFilm(m){
     },
     0.32
   )
+
   .to(
     arrow,
     {
@@ -4024,6 +4167,7 @@ function buildFilm(m){
     },
     0.27
   )
+
   .set(
     arrow,
     {
@@ -4031,6 +4175,7 @@ function buildFilm(m){
     },
     0.52
   )
+
   .to(
     arrow,
     {
@@ -4042,24 +4187,21 @@ function buildFilm(m){
     0.56
   );
 
-  /* --- the fall + the burst / flood --- */
+  /* --- fall + burst / flood --- */
 
   t.to(
     target,
     {
-      y:
-        m.fallPx,
-
+      y: m.fallPx,
       scaleX: 0.84,
       scaleY: 1.3,
-
       duration: 0.34,
-
       ease:
         'power1.in'
     },
     0.64
   )
+
   .to(
     target,
     {
@@ -4071,6 +4213,7 @@ function buildFilm(m){
     },
     0.98
   )
+
   .set(
     flood,
     {
@@ -4078,6 +4221,7 @@ function buildFilm(m){
     },
     1.00
   )
+
   .fromTo(
     flood,
     {
@@ -4086,14 +4230,13 @@ function buildFilm(m){
     {
       scale:
         m.floodScale,
-
       duration: 0.34,
-
       ease:
         'power2.in'
     },
     1.00
   )
+
   .to(
     target,
     {
@@ -4105,7 +4248,7 @@ function buildFilm(m){
     1.06
   );
 
-  /* seam: the field is the same rose as the flood */
+  /* seam: field is the same rose as flood */
 
   t.set(
     field,
@@ -4114,6 +4257,7 @@ function buildFilm(m){
     },
     1.32
   )
+
   .set(
     hero,
     {
@@ -4121,6 +4265,7 @@ function buildFilm(m){
     },
     1.33
   )
+
   .to(
     '.blob',
     {
@@ -4131,6 +4276,7 @@ function buildFilm(m){
     },
     1.34
   )
+
   .set(
     flood,
     {
@@ -4139,7 +4285,7 @@ function buildFilm(m){
     1.36
   );
 
-  /* --- the camera push --- */
+  /* --- camera push --- */
 
   t.fromTo(
     camera,
@@ -4155,6 +4301,7 @@ function buildFilm(m){
     },
     1.38
   )
+
   .fromTo(
     fgrid,
     {
@@ -4170,28 +4317,32 @@ function buildFilm(m){
     1.38
   );
 
-  /* beat markers for recorder soundtrack */
+  /* beat markers for recorder */
 
   t.call(
     cue,
     ['hit'],
     0.26
   )
+
   .call(
     cue,
     ['flood'],
     1.00
   )
+
   .call(
     cue,
     ['wish'],
     1.68
   )
+
   .call(
     cue,
     ['wish2'],
     2.06
   )
+
   .call(
     cue,
     ['bloom'],
@@ -4210,6 +4361,7 @@ function buildFilm(m){
     },
     1.5
   )
+
   .to(
     barBot,
     {
@@ -4221,7 +4373,7 @@ function buildFilm(m){
     1.5
   );
 
-  /* --- the kinetic wish --- */
+  /* --- kinetic wish --- */
 
   t.to(
     kEyebrow,
@@ -4234,6 +4386,7 @@ function buildFilm(m){
     },
     1.54
   )
+
   .to(
     line1Chars,
     {
@@ -4246,6 +4399,7 @@ function buildFilm(m){
     },
     1.68
   )
+
   .to(
     line2Chars,
     {
@@ -4258,6 +4412,7 @@ function buildFilm(m){
     },
     2.06
   )
+
   .to(
     uline,
     {
@@ -4268,6 +4423,7 @@ function buildFilm(m){
     },
     2.54
   )
+
   .to(
     kSub,
     {
@@ -4280,7 +4436,7 @@ function buildFilm(m){
     2.74
   );
 
-  /* --- the handoff bloom --- */
+  /* --- handoff bloom --- */
 
   t.to(
     barTop,
@@ -4292,6 +4448,7 @@ function buildFilm(m){
     },
     3.32
   )
+
   .to(
     barBot,
     {
@@ -4302,6 +4459,7 @@ function buildFilm(m){
     },
     3.32
   )
+
   .set(
     bloom,
     {
@@ -4309,6 +4467,7 @@ function buildFilm(m){
     },
     3.42
   )
+
   .fromTo(
     bloom,
     {
@@ -4327,7 +4486,9 @@ function buildFilm(m){
   return t;
 }
 
-/* --- draw / release interaction -------------------------------------------- */
+/* ============================================================
+   DRAW / RELEASE INTERACTION
+   ============================================================ */
 
 let played = false,
     drawing = false,
@@ -4336,7 +4497,8 @@ let played = false,
     startDraw = 0;
 
 function fire(){
-  if (played) return;
+  if (played)
+    return;
 
   played = true;
   drawing = false;
@@ -4359,7 +4521,9 @@ function springBack(){
     curDraw;
 
   gsap.to(
-    { d: from },
+    {
+      d: from
+    },
     {
       d: 0,
       duration: 0.55,
@@ -4374,8 +4538,10 @@ function springBack(){
     }
   );
 }
+
 function autoFire(){
-  if (played) return;
+  if (played)
+    return;
 
   recT0 =
     performance.now();
@@ -4383,13 +4549,15 @@ function autoFire(){
   cue('draw');
 
   gsap.to(
-    { d: curDraw },
+    {
+      d: curDraw
+    },
     {
       d:
-        maxDraw * 0.94,
+        maxDraw *
+        0.94,
 
-      duration:
-        0.62,
+      duration: 0.62,
 
       ease:
         'power2.inOut',
@@ -4413,10 +4581,10 @@ function autoFire(){
 archery.addEventListener(
   'pointerdown',
   (e) => {
-    if (played) return;
+    if (played)
+      return;
 
-    drawing =
-      true;
+    drawing = true;
 
     try {
       archery.setPointerCapture(
@@ -4440,13 +4608,9 @@ archery.addEventListener(
 archery.addEventListener(
   'pointermove',
   (e) => {
-    if (!drawing) return;
+    if (!drawing)
+      return;
 
-    /*
-     * Project the drag onto the pull-back axis,
-     * so dragging back along the aim works at
-     * any shot angle.
-     */
     const proj =
       (
         e.clientX -
@@ -4467,10 +4631,10 @@ archery.addEventListener(
 );
 
 function endDraw(){
-  if (!drawing) return;
+  if (!drawing)
+    return;
 
-  drawing =
-    false;
+  drawing = false;
 
   if (
     curDraw >
@@ -4495,24 +4659,20 @@ archery.addEventListener(
 archery.addEventListener(
   'keydown',
   (e) => {
-    if (played) return;
+    if (played)
+      return;
 
     if (
       e.key === 'Enter' ||
       e.key === ' '
     ){
       e.preventDefault();
-
       autoFire();
     }
   }
 );
 
-/* ============================================================
-   BOOT ACT 1
-   Reveal target + bow + hint,
-   then start the beat.
-   ============================================================ */
+/* boot Act 1 */
 
 function enter(){
   gsap.set(
@@ -4523,14 +4683,10 @@ function enter(){
   );
 
   refreshRig();
-
   setDraw(0);
 
   gsap.set(
-    [
-      eyebrow,
-      hint
-    ],
+    [eyebrow, hint],
     {
       opacity: 0,
       y: 14
@@ -4589,6 +4745,7 @@ function enter(){
     },
     0.1
   )
+
   .to(
     heartGlow,
     {
@@ -4599,6 +4756,7 @@ function enter(){
     },
     0.2
   )
+
   .to(
     archery,
     {
@@ -4610,6 +4768,7 @@ function enter(){
     },
     0.28
   )
+
   .to(
     eyebrow,
     {
@@ -4621,6 +4780,7 @@ function enter(){
     },
     0.4
   )
+
   .to(
     hint,
     {
@@ -4646,9 +4806,7 @@ function armReplay(){
   );
 }
 
-/* ============================================================
-   RESET — back to Act 1
-   ============================================================ */
+/* back to Act 1 */
 
 function resetAll(){
   treeStop();
@@ -4673,10 +4831,7 @@ function resetAll(){
   }
 
   gsap.set(
-    [
-      flood,
-      bloom
-    ],
+    [flood, bloom],
     {
       autoAlpha: 0
     }
@@ -4697,8 +4852,7 @@ function resetAll(){
     }
   );
 
-  played =
-    false;
+  played = false;
 
   enter();
 }
@@ -4708,11 +4862,25 @@ function resetAll(){
    ============================================================ */
 
 function resize(){
+  /*
+   * MOBILE PERFORMANCE FIX:
+   * Limit DPR more aggressively on small screens.
+   * This prevents an enormous backing canvas from being
+   * created on high-density phones.
+   */
+  const mobile =
+    window.innerWidth <= 600;
+
   dpr =
-    Math.min(
-      window.devicePixelRatio || 1,
-      2
-    );
+    mobile
+      ? Math.min(
+          window.devicePixelRatio || 1,
+          1.25
+        )
+      : Math.min(
+          window.devicePixelRatio || 1,
+          2
+        );
 
   W =
     canvas.clientWidth;
@@ -4740,7 +4908,6 @@ function resize(){
   );
 
   buildSprites();
-
   buildScene();
 
   if (reduceMotion){
@@ -4767,14 +4934,12 @@ function resize(){
       at
     );
 
-    if (active){
+    if (active)
       filmTL.play(
         at
       );
-    }
   } else {
     refreshRig();
-
     setDraw(0);
   }
 }
@@ -4785,14 +4950,13 @@ let resizeRAF =
 window.addEventListener(
   'resize',
   () => {
-    if (resizeRAF) return;
+    if (resizeRAF)
+      return;
 
     resizeRAF =
       requestAnimationFrame(
         () => {
-          resizeRAF =
-            0;
-
+          resizeRAF = 0;
           resize();
         }
       );
@@ -4810,7 +4974,6 @@ if (reduceMotion){
     document.fonts.ready.then(
       () => {
         refreshRig();
-
         setDraw(0);
       }
     );
@@ -4837,4 +5000,4 @@ if (isRecord){
       resetAll();
     }
   };
-   }
+     }
